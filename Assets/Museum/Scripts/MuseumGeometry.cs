@@ -5,7 +5,7 @@ namespace EdoMuseum
 {
     internal sealed class MuseumGeometry
     {
-        private readonly Shader lit = Shader.Find("Standard");
+        private readonly Shader lit = Resources.Load<Shader>("Museum/Surface");
         private readonly Shader flat = Shader.Find("Unlit/Color");
         private readonly Shader imageShader = Shader.Find("Unlit/Texture");
         private readonly Dictionary<Color, Material> litColors = new Dictionary<Color, Material>();

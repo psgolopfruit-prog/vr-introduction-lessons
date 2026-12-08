@@ -11,7 +11,7 @@ namespace EdoMuseum.Editor
     public static class MuseumProject
     {
         private const string ScenePath = "Assets/Museum/EdoMuseum.unity";
-        private static readonly string[] MuseumShaders = { "Standard", "Unlit/Color", "Unlit/Texture" };
+        private static readonly string[] MuseumShaders = { "Unlit/Color", "Unlit/Texture" };
 
         [InitializeOnLoadMethod]
         private static void OnFirstOpen()
