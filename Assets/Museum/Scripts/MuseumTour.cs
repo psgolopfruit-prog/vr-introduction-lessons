@@ -18,6 +18,7 @@ namespace EdoMuseum
         private Transform rig, view, pointer, panel, preview, hint, dot;
         private TextMesh hintTitle, hintAction;
         private LineRenderer rayLine;
+        private TrackedPoseDriver headset;
         private InputAction xrSelect, xrJournal, xrBack, xrTurn, xrTracked;
         private MuseumMarker candidate;
         private float dwell;
@@ -56,11 +57,12 @@ namespace EdoMuseum
             origin.CameraFloorOffsetObject = offset.gameObject;
             origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
             origin.CameraYOffset = 1.66f;
-            Track(view, "<XRHMD>", "centerEyePosition", "centerEyeRotation");
+            headset = Track(view, "<XRHMD>", "centerEyePosition", "centerEyeRotation");
+            headset.enabled = false;
 
             const string right = "<XRController>{RightHand}";
             pointer = art.Group(offset, "Right controller", Vector3.zero);
-            Track(pointer, right, "devicePosition", "deviceRotation");
+            Track(pointer, right, "pointerPosition", "pointerRotation");
             xrTracked = Action("Controller tracked", right + "/isTracked", InputActionType.Button);
             xrSelect = Action("Select", right + "/triggerPressed", InputActionType.Button);
             xrJournal = Action("Journal", right + "/primaryButton", InputActionType.Button);
@@ -80,7 +82,7 @@ namespace EdoMuseum
             rig.gameObject.SetActive(true);
         }
 
-        private static void Track(Transform target, string device, string position, string rotation)
+        private static TrackedPoseDriver Track(Transform target, string device, string position, string rotation)
         {
             var tracker = target.gameObject.AddComponent<TrackedPoseDriver>();
             tracker.positionInput = new InputActionProperty(new InputAction("Position", InputActionType.Value,
@@ -89,6 +91,7 @@ namespace EdoMuseum
                 device + "/" + rotation, expectedControlType: "Quaternion"));
             tracker.trackingStateInput = new InputActionProperty(new InputAction("Tracking",
                 InputActionType.Value, device + "/trackingState", expectedControlType: "Integer"));
+            return tracker;
         }
 
         private static InputAction Action(string name, string binding, InputActionType type, string control = null)
@@ -116,6 +119,12 @@ namespace EdoMuseum
                 return;
             SubsystemManager.GetSubsystems(Displays);
             inXR = Displays.Exists(display => display.running);
+            if (headset.enabled != inXR)
+            {
+                headset.enabled = inXR;
+                if (!inXR)
+                    view.SetLocalPositionAndRotation(new Vector3(0f, 1.66f, 0f), Quaternion.Euler(pitch, yaw, 0f));
+            }
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
             if (inXR)
