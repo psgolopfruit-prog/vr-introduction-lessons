@@ -38,3 +38,9 @@
 | Курильница сацума | [The Met, 93.3.120a, b](https://www.metmuseum.org/art/collection/search/47177) |
 
 [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access). Шрифт Noto Sans распространяется по [SIL Open Font License](Assets/Museum/Resources/Museum/NotoSans-OFL.txt).
+
+## Проверка
+
+Сборка Windows выполнена в Unity 6000.2.7f2. Автоматический проход загрузил изображения всех шести экспонатов, открыл карточки и увеличенные виды, добавил четыре экспоната в коллекцию и завершил тест с результатом 3 из 3. В окне Windows отдельно проверено открытие журнала указателем.
+
+На проверяемом ПК запуск через Meta XR Simulator 207.1 дважды завершился с ошибкой Windows `0xC0000005` при инициализации OpenXR до появления сцены. VR-управление в симуляторе остаётся непроверенным.
