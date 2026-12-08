@@ -23,13 +23,6 @@ namespace VrLessons.Editor
         private const string Generated = Root + "/Generated";
         private const string ScenePath = Root + "/VrLessons.unity";
 
-        [InitializeOnLoadMethod]
-        private static void OnImport()
-        {
-            if (!Application.isBatchMode && !File.Exists(ScenePath))
-                EditorApplication.delayCall += SetUp;
-        }
-
         [MenuItem("VR Lessons/Open or create lesson scene")]
         public static void SetUp()
         {
@@ -127,7 +120,6 @@ namespace VrLessons.Editor
             CreatePlayer(blue, orange);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
         }
 
