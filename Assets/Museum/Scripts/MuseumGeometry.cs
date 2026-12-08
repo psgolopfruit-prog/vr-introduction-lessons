@@ -11,6 +11,7 @@ namespace EdoMuseum
         private readonly Dictionary<Color, Material> litColors = new Dictionary<Color, Material>();
         private readonly Dictionary<Color, Material> flatColors = new Dictionary<Color, Material>();
         private readonly Dictionary<string, Material> images = new Dictionary<string, Material>();
+        private readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
         private readonly List<Object> owned = new List<Object>();
         private readonly Font font = Resources.Load<Font>("Museum/NotoSans-Regular");
 
@@ -96,7 +97,7 @@ namespace EdoMuseum
         {
             if (!images.TryGetValue(image, out var material))
             {
-                var texture = Resources.Load<Texture2D>("Museum/Artwork/" + image);
+                var texture = LoadArtwork(image);
                 material = new Material(imageShader) { mainTexture = texture };
                 images.Add(image, material);
                 owned.Add(material);
@@ -109,6 +110,24 @@ namespace EdoMuseum
             var quad = Primitive(PrimitiveType.Quad, parent, image, pos, new Vector3(width, height, 1f), material);
             quad.GetComponent<Collider>().enabled = false;
             return new Vector2(width, height);
+        }
+
+        internal Texture2D LoadArtwork(string name)
+        {
+            if (textures.TryGetValue(name, out var texture))
+                return texture;
+            var asset = Resources.Load<TextAsset>("Museum/Artwork/" + name);
+            if (asset == null)
+                return null;
+            texture = new Texture2D(2, 2, TextureFormat.RGB24, true) { name = name };
+            if (!ImageConversion.LoadImage(texture, asset.bytes, true))
+            {
+                Object.Destroy(texture);
+                return null;
+            }
+            textures.Add(name, texture);
+            owned.Add(texture);
+            return texture;
         }
 
         internal void Frame(Transform parent, string image)

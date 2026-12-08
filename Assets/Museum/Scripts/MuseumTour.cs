@@ -493,7 +493,7 @@ namespace EdoMuseum
             for (int i = 0; i < MuseumCatalog.Exhibits.Length; i++)
             {
                 var item = MuseumCatalog.Exhibits[i];
-                if (Resources.Load<Texture2D>("Museum/Artwork/" + item.Image) == null)
+                if (art.LoadArtwork(item.Image) == null)
                 {
                     Debug.LogError("MUSEUM CHECK FAILED: missing exhibit image " + item.Image);
                     Application.Quit(2);
