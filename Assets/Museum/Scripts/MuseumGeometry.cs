@@ -13,7 +13,23 @@ namespace EdoMuseum
         private readonly Dictionary<string, Material> images = new Dictionary<string, Material>();
         private readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
         private readonly List<Object> owned = new List<Object>();
-        private readonly Font font = Resources.Load<Font>("Museum/NotoSans-Regular");
+        private readonly Font font;
+        private readonly Material worldText;
+
+        internal MuseumGeometry()
+        {
+            font = Resources.Load<Font>("Museum/NotoSans-Regular") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            worldText = new Material(Resources.Load<Shader>("Museum/WorldText"));
+            UpdateFontAtlas(font);
+            Font.textureRebuilt += UpdateFontAtlas;
+            owned.Add(worldText);
+        }
+
+        private void UpdateFontAtlas(Font rebuilt)
+        {
+            if (rebuilt == font)
+                worldText.mainTexture = font.material.mainTexture;
+        }
 
         internal static readonly Color Ink = Hex(0x17262C);
         internal static readonly Color Ivory = Hex(0xFCF3DE);
@@ -75,7 +91,7 @@ namespace EdoMuseum
             TextAnchor anchor = TextAnchor.UpperLeft, bool bold = false)
         {
             var label = Group(parent, text, pos).gameObject.AddComponent<TextMesh>();
-            label.font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = font;
             label.text = "И";
             label.fontSize = 84;
             label.characterSize = 0.1f;
@@ -86,7 +102,7 @@ namespace EdoMuseum
             label.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             label.color = color;
             var renderer = label.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = label.font.material;
+            renderer.sharedMaterial = worldText;
             float glyphHeight = renderer.localBounds.size.y;
             label.characterSize *= height / (glyphHeight > 0.001f ? glyphHeight : 0.61f);
             label.text = text;
@@ -228,6 +244,7 @@ namespace EdoMuseum
 
         internal void Dispose()
         {
+            Font.textureRebuilt -= UpdateFontAtlas;
             foreach (var item in owned)
                 Object.Destroy(item);
         }

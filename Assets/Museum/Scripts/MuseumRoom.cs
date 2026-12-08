@@ -82,7 +82,7 @@ namespace EdoMuseum
             Pad("Зимний Эдо", new Vector3(3.75f, 0f, 2.35f), 90f);
             Pad("Керамика", new Vector3(0f, 0f, 3.78f), 0f);
 
-            var sign = art.Group(root, "Entrance board", new Vector3(0f, 2.04f, -3.8f));
+            var sign = art.Group(root, "Entrance board", new Vector3(0f, 1.96f, -2.88f));
             art.Box(sign, "Entrance board", Vector3.zero, new Vector3(2.28f, 1.06f, 0.11f), MuseumGeometry.Ink);
             art.Box(sign, "Accent", new Vector3(0f, 0.45f, -0.066f), new Vector3(2.02f, 0.016f, 0.017f), MuseumGeometry.Brass);
             art.Text(sign, "ЯПОНИЯ ЭПОХИ ЭДО", new Vector3(0f, 0.23f, -0.069f), 0.13f,
