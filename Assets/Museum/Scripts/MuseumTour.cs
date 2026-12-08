@@ -525,8 +525,6 @@ namespace EdoMuseum
             Debug.Log("MUSEUM CHECK: " + found + " collected, " + score + " correct; XR=" + inXR +
                 "; OpenXR runtime=" + UnityEngine.XR.OpenXR.OpenXRRuntime.name);
             ClosePanel();
-            string shot = System.IO.Path.Combine(Application.temporaryCachePath, "edo-museum.png");
-            ScreenCapture.CaptureScreenshot(shot);
             yield return new WaitForSecondsRealtime(1.5f);
             Application.Quit(score == MuseumCatalog.Questions.Length ? 0 : 4);
         }
