@@ -8,4 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Museum/EdoMuseum.unity
     guid: ed0d28bca5c34c49bf1b59a990359246
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: e40aefde08f05da4da9e7316b11e82ca, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 66b96642c7ec7f645b187349b5251d2b, type: 2}
+  m_UseUCBPForAssetBundles: 0
