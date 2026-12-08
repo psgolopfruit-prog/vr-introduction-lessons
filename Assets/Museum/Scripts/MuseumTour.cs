@@ -16,7 +16,7 @@ namespace EdoMuseum
         private MuseumGeometry art;
         private MuseumRoom room;
         private Transform rig, view, pointer, panel, preview, hint, dot;
-        private TextMesh hintTitle, hintAction;
+        private TextMesh hintTitle, hintCredit, hintAction;
         private LineRenderer rayLine;
         private TrackedPoseDriver headset;
         private InputAction xrSelect, xrJournal, xrBack, xrTurn, xrTracked;
@@ -257,10 +257,11 @@ namespace EdoMuseum
 
         private void MakeHint()
         {
-            hint = art.Group(view, "Gaze card", new Vector3(0f, -0.28f, 1.38f));
-            art.Box(hint, "Gaze card", Vector3.zero, new Vector3(0.74f, 0.13f, 0.016f), MuseumGeometry.Ink, unlit: true);
-            hintTitle = art.Text(hint, "", new Vector3(0f, 0.026f, -0.013f), 0.042f, MuseumGeometry.Ivory, TextAnchor.MiddleCenter, true);
-            hintAction = art.Text(hint, "", new Vector3(0f, -0.029f, -0.014f), 0.028f, MuseumGeometry.Brass, TextAnchor.MiddleCenter);
+            hint = art.Group(view, "Gaze card", new Vector3(0f, -0.31f, 1.38f));
+            art.Box(hint, "Gaze card", Vector3.zero, new Vector3(0.86f, 0.17f, 0.016f), MuseumGeometry.Ink, unlit: true);
+            hintTitle = art.Text(hint, "", new Vector3(0f, 0.045f, -0.013f), 0.042f, MuseumGeometry.Ivory, TextAnchor.MiddleCenter, true);
+            hintCredit = art.Text(hint, "", new Vector3(0f, -0.004f, -0.014f), 0.027f, MuseumGeometry.Muted, TextAnchor.MiddleCenter);
+            hintAction = art.Text(hint, "", new Vector3(0f, -0.051f, -0.015f), 0.026f, MuseumGeometry.Brass, TextAnchor.MiddleCenter);
             hint.gameObject.SetActive(false);
         }
 
@@ -273,11 +274,13 @@ namespace EdoMuseum
             }
             dwell += Time.unscaledDeltaTime;
             bool show = watched != null && panel == null && dwell >= 0.32f;
-            if (show)
+            if (show && !hint.gameObject.activeSelf)
             {
                 hintTitle.text = watched.Hint;
-                hintAction.text = watched.ExhibitIndex >= 0
-                    ? (MuseumCatalog.Exhibits[watched.ExhibitIndex].CollectionSlot >= 0 ? "Экспонат коллекции · Открыть" : "Открыть описание")
+                var item = watched.ExhibitIndex >= 0 ? MuseumCatalog.Exhibits[watched.ExhibitIndex] : null;
+                hintCredit.text = item?.Credit ?? "";
+                hintAction.text = item != null && item.CollectionSlot >= 0
+                    ? "Экспонат коллекции · Открыть"
                     : "Нажми спуск / E";
             }
             hint.gameObject.SetActive(show);
